@@ -1,13 +1,13 @@
 # syntax=docker/dockerfile:1.7
 # One image, three entrypoints: moody-gateway | moody-brain | moody-wellbeing
-FROM python:3.13-slim-trixie AS build
+FROM python:3.15-slim-trixie AS build
 ENV PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
 WORKDIR /src
 COPY pyproject.toml ./
 COPY moody ./moody
 RUN python -m venv /opt/venv && /opt/venv/bin/pip install --upgrade pip && /opt/venv/bin/pip install .
 
-FROM python:3.13-slim-trixie
+FROM python:3.15-slim-trixie
 LABEL org.opencontainers.image.title="moody-server" \
       org.opencontainers.image.licenses="MIT" \
       org.opencontainers.image.description="Privacy-first open-source wellbeing voice assistant"
